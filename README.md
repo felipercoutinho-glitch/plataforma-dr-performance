@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Plataforma Dr. Performance Mentoring
 
-## Getting Started
+Plataforma de cursos e mentoria: aulas em vídeo, progresso, agenda de encontros, comunidade e app instalável no celular (PWA).
 
-First, run the development server:
+## Tecnologias
+
+- **Next.js** (site e app) hospedado na **Vercel**
+- **Supabase** (banco de dados, login e segurança)
+- **Bunny Stream** (vídeos das aulas, com link protegido)
+- **Asaas** (pagamentos: Pix, boleto, cartão e assinatura) — próxima etapa
+
+## Rodar no computador
 
 ```bash
+npm install
+cp .env.example .env.local   # opcional: sem as chaves, roda em modo demonstração
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Modo demonstração
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Sem `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, a plataforma mostra dados de exemplo e não pede login. Serve para ver as telas antes de o banco estar pronto.
 
-## Learn More
+## Ligar o banco de dados (Supabase)
 
-To learn more about Next.js, take a look at the following resources:
+1. Crie um projeto no Supabase (região São Paulo).
+2. No **SQL Editor**, rode `supabase/migrations/0001_estrutura_inicial.sql`.
+3. Em **Project Settings > API**, copie a URL e a chave *publishable* para `.env.local` (e para as variáveis de ambiente da Vercel).
+4. Em **Authentication > URL Configuration**, coloque o endereço do site em *Site URL* e `https://SEU-DOMINIO/auth/callback` em *Redirect URLs*.
+5. Para virar administrador: na tabela `profiles`, mude o seu `role` para `admin`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estrutura
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Pasta | O que tem |
+| --- | --- |
+| `src/app/page.tsx` | Página inicial pública |
+| `src/app/entrar` | Login (link por e-mail ou senha) |
+| `src/app/app` | Área do mentorando: início, cursos, aulas, agenda, comunidade |
+| `src/lib/data.ts` | Leitura de dados (Supabase ou dados de exemplo) |
+| `src/lib/bunny.ts` | Player do Bunny Stream com link assinado |
+| `supabase/migrations` | Estrutura do banco e regras de segurança |
 
-## Deploy on Vercel
+## Fluxo das gravações do Teams
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. A aula ao vivo é gravada no Microsoft Teams.
+2. Baixe o MP4 da gravação logo depois da aula (o Teams pode apagar gravações antigas).
+3. Envie o vídeo para a biblioteca no Bunny Stream e cole o ID do vídeo na aula (painel do administrador — próxima etapa).
