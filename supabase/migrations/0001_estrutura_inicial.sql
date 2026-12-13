@@ -5,8 +5,10 @@
 create table public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   full_name text,
+  email text,
   avatar_url text,
   role text not null default 'mentee' check (role in ('mentee', 'admin')),
+  blocked boolean not null default false,
   created_at timestamptz not null default now()
 );
 
@@ -17,8 +19,8 @@ language plpgsql
 security definer set search_path = ''
 as $$
 begin
-  insert into public.profiles (id, full_name)
-  values (new.id, coalesce(new.raw_user_meta_data ->> 'full_name', split_part(new.email, '@', 1)));
+  insert into public.profiles (id, full_name, email)
+  values (new.id, coalesce(new.raw_user_meta_data ->> 'full_name', split_part(new.email, '@', 1)), new.email);
   return new;
 end;
 $$;
@@ -42,7 +44,10 @@ create table public.courses (
   slug text not null unique,
   title text not null,
   description text,
-  cover_url text,
+  subtitle text,                         -- linha de apoio no card (ex.: "da Clínica")
+  cover_url text,                        -- imagem do card
+  featured boolean not null default false, -- aparece em "Cursos e Módulos em Destaque"
+  badge text,                            -- selo do destaque (ex.: "NOVO CURSO")
   published boolean not null default false,
   position int not null default 0,
   created_at timestamptz not null default now()
@@ -61,6 +66,8 @@ create table public.lessons (
   title text not null,
   description text,
   bunny_video_id text,          -- id do vídeo no Bunny Stream
+  thumbnail_url text,           -- imagem da aula na grade "Minhas Aulas"
+  coming_soon boolean not null default false, -- aparece com cadeado e "Em breve"
   duration_minutes int,
   materials jsonb not null default '[]'::jsonb,  -- [{ "name": "...", "url": "..." }]
   position int not null default 0,
@@ -68,14 +75,13 @@ create table public.lessons (
   created_at timestamptz not null default now()
 );
 
--- Matrículas: quem tem acesso a qual curso (liberado pelo pagamento ou pelo admin)
+-- Matrículas: quem tem acesso a qual curso (liberado pelo administrador)
 create table public.enrollments (
   user_id uuid not null references public.profiles (id) on delete cascade,
   course_id uuid not null references public.courses (id) on delete cascade,
   status text not null default 'active' check (status in ('active', 'canceled', 'expired')),
   expires_at timestamptz,
-  source text not null default 'manual',   -- manual | asaas
-  external_ref text,                       -- id da cobrança/assinatura no Asaas
+  source text not null default 'manual',
   created_at timestamptz not null default now(),
   primary key (user_id, course_id)
 );
@@ -135,7 +141,29 @@ create table public.comments (
   created_at timestamptz not null default now()
 );
 
+-- Materiais: pastas e arquivos para baixar (contratos, modelos, planilhas)
+create table public.material_folders (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  description text,
+  icon text not null default 'file',   -- nome do ícone mostrado na pasta
+  position int not null default 0,
+  created_at timestamptz not null default now()
+);
+
+create table public.material_files (
+  id uuid primary key default gen_random_uuid(),
+  folder_id uuid not null references public.material_folders (id) on delete cascade,
+  name text not null,
+  storage_path text,                   -- arquivo no Supabase Storage (bucket "materiais")
+  external_url text,                   -- ou um link externo (Google Drive etc.)
+  size_bytes bigint,
+  position int not null default 0,
+  created_at timestamptz not null default now()
+);
+
 create index on public.modules (course_id, position);
+create index on public.material_files (folder_id, position);
 create index on public.lessons (module_id, position);
 create index on public.events (starts_at);
 create index on public.comments (lesson_id, created_at);
@@ -150,11 +178,18 @@ alter table public.lesson_progress enable row level security;
 alter table public.events enable row level security;
 alter table public.announcements enable row level security;
 alter table public.comments enable row level security;
+alter table public.material_folders enable row level security;
+alter table public.material_files enable row level security;
 
 create policy "perfil: dono ou admin lê" on public.profiles for select
   using (id = auth.uid() or public.is_admin());
 create policy "perfil: dono atualiza nome" on public.profiles for update
-  using (id = auth.uid()) with check (id = auth.uid() and role = (select role from public.profiles where id = auth.uid()));
+  using (id = auth.uid())
+  with check (
+    id = auth.uid()
+    and role = (select p.role from public.profiles p where p.id = auth.uid())
+    and blocked = (select p.blocked from public.profiles p where p.id = auth.uid())
+  );
 create policy "perfil: admin gerencia" on public.profiles for all
   using (public.is_admin()) with check (public.is_admin());
 
@@ -203,3 +238,41 @@ create policy "comentários: autor cria" on public.comments for insert
   with check (author_id = auth.uid() and exists (select 1 from public.lessons l where l.id = lesson_id));
 create policy "comentários: autor ou admin apaga" on public.comments for delete
   using (author_id = auth.uid() or public.is_admin());
+
+-- Materiais: qualquer mentorando com acesso ativo a algum curso pode ver e baixar
+create function public.has_any_access()
+returns boolean
+language sql
+stable
+security definer set search_path = ''
+as $$
+  select public.is_admin() or exists (
+    select 1 from public.enrollments e
+    where e.user_id = auth.uid() and e.status = 'active' and (e.expires_at is null or e.expires_at > now())
+  );
+$$;
+
+create policy "pastas: mentorando ativo vê" on public.material_folders for select using (public.has_any_access());
+create policy "pastas: admin gerencia" on public.material_folders for all using (public.is_admin()) with check (public.is_admin());
+create policy "arquivos: mentorando ativo vê" on public.material_files for select using (public.has_any_access());
+create policy "arquivos: admin gerencia" on public.material_files for all using (public.is_admin()) with check (public.is_admin());
+
+-- Armazenamento dos arquivos (privado; download por link temporário)
+insert into storage.buckets (id, name, public) values ('materiais', 'materiais', false)
+on conflict (id) do nothing;
+
+create policy "materiais: mentorando ativo baixa" on storage.objects for select
+  using (bucket_id = 'materiais' and public.has_any_access());
+create policy "materiais: admin envia" on storage.objects for insert
+  with check (bucket_id = 'materiais' and public.is_admin());
+create policy "materiais: admin apaga" on storage.objects for delete
+  using (bucket_id = 'materiais' and public.is_admin());
+
+-- Imagens das capas e das aulas (públicas, só o admin envia)
+insert into storage.buckets (id, name, public) values ('imagens', 'imagens', true)
+on conflict (id) do nothing;
+
+create policy "imagens: admin envia" on storage.objects for insert
+  with check (bucket_id = 'imagens' and public.is_admin());
+create policy "imagens: admin apaga" on storage.objects for delete
+  using (bucket_id = 'imagens' and public.is_admin());

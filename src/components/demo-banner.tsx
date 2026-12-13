@@ -3,8 +3,8 @@ import { isDemoMode } from "@/lib/supabase/config";
 export function DemoBanner() {
   if (!isDemoMode) return null;
   return (
-    <div className="bg-accent/15 text-foreground text-sm text-center px-4 py-2 border-b border-accent/30">
-      Modo demonstração: dados de exemplo. Login e progresso passam a funcionar quando o banco de dados for conectado.
+    <div className="demo-banner relative z-30 bg-gold/15 text-gold-light text-xs sm:text-sm text-center px-4 py-1.5 border-b border-gold/30">
+      Modo demonstração: dados de exemplo. O login passa a ser exigido quando o banco de dados for conectado.
     </div>
   );
 }

@@ -1,13 +1,14 @@
 # Plataforma Dr. Performance Mentoring
 
-Plataforma de cursos e mentoria: aulas em vídeo, progresso, agenda de encontros, comunidade e app instalável no celular (PWA).
+Área de membros da mentoria: aulas em vídeo, documentos, progresso, agenda de encontros, avisos e app instalável no celular (PWA).
+
+Não há venda na plataforma: os mentorandos são captados e pagam por fora. O administrador cadastra cada mentorando com e-mail e senha no painel (`/admin`) e escolhe quais cursos ele pode ver.
 
 ## Tecnologias
 
 - **Next.js** (site e app) hospedado na **Vercel**
 - **Supabase** (banco de dados, login e segurança)
 - **Bunny Stream** (vídeos das aulas, com link protegido)
-- **Asaas** (pagamentos: Pix, boleto, cartão e assinatura) — próxima etapa
 
 ## Rodar no computador
 
@@ -37,7 +38,10 @@ Sem `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, a plata
 | --- | --- |
 | `src/app/page.tsx` | Página inicial pública |
 | `src/app/entrar` | Login (link por e-mail ou senha) |
-| `src/app/app` | Área do mentorando: início, cursos, aulas, agenda, comunidade |
+| `src/app/app/(home)` | Início, com menu lateral (computador), barra de ícones (tablet) e barra inferior (celular) |
+| `src/app/app/(paginas)` | Minhas Aulas, Materiais, aula, cursos, agenda, comunidade e conta, com menu superior |
+| `src/app/admin` | Painel: cursos, aulas, mentorandos (login, senha, vencimento), materiais, agenda e avisos |
+| `public/img` | Logo, foto dos mentores, capas e imagens das aulas (recortes das telas aprovadas) |
 | `src/lib/data.ts` | Leitura de dados (Supabase ou dados de exemplo) |
 | `src/lib/bunny.ts` | Player do Bunny Stream com link assinado |
 | `supabase/migrations` | Estrutura do banco e regras de segurança |

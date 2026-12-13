@@ -1,103 +1,140 @@
 // Dados de exemplo usados enquanto o Supabase não está conectado (modo demonstração).
-import type { Announcement, CurrentUser, EventItem } from "./types";
+// Textos e imagens seguem as telas aprovadas pelo Felipe.
+import type { Announcement, CurrentUser, EventItem, MaterialFolder } from "./types";
 
-type DemoLesson = {
+export type DemoLesson = {
   id: string;
   title: string;
   description: string;
   durationMinutes: number;
-  completed: boolean;
+  thumbnailUrl: string | null;
+  comingSoon: boolean;
+  progressPct: number;
 };
-type DemoModule = { id: string; title: string; lessons: DemoLesson[] };
-type DemoCourse = {
+export type DemoModule = { id: string; title: string; lessons: DemoLesson[] };
+export type DemoCourse = {
   id: string;
   slug: string;
   title: string;
+  subtitle: string | null;
   description: string;
+  coverUrl: string | null;
+  featured: boolean;
+  badge: string | null;
   hasAccess: boolean;
   modules: DemoModule[];
 };
 
 export const demoUser: CurrentUser = {
   id: "demo",
-  name: "Mentorando de exemplo",
+  name: "Mentorado de exemplo",
   email: "exemplo@drperformance.com.br",
-  role: "mentee",
+  role: "admin", // no modo demonstração o painel do administrador fica visível
 };
+
+const metodo: [string, number, boolean][] = [
+  ["Como criar programas de acompanhamento", 100, false],
+  ["Como fazer seu time de fisioterapeutas quebrar as crenças limitantes sobre vendas", 75, false],
+  ["Escala 6x1", 100, false],
+  ["Plano de carreira para fisioterapeutas", 60, false],
+  ["Plano de carreira para recepcionistas", 40, false],
+  ["Como fazer Follow-up sem parecer ser vendedor", 100, false],
+  ["7 passos para prospecção", 20, false],
+  ["Como treinar recepção para aumentar a conversão de agendamentos", 0, true],
+  ["Como antecipar as objeções na venda do plano de tratamento", 0, true],
+  ["Como fazer captação ativa de pacientes", 0, true],
+  ["4 estratégias infalíveis na campanha de captação", 0, true],
+  ["Como fazer sua gestão de tempo", 0, true],
+  ["Como fazer o passo a passo do agendamento", 0, true],
+];
+
+function trilha(id: string, slug: string, title: string, subtitle: string, cover: string, aulas: string[]): DemoCourse {
+  return {
+    id,
+    slug,
+    title,
+    subtitle,
+    description: `${title} ${subtitle}: aulas práticas para aplicar na sua clínica.`,
+    coverUrl: `/img/cursos/${cover}.jpg`,
+    featured: false,
+    badge: null,
+    hasAccess: true,
+    modules: [
+      {
+        id: `${id}-m1`,
+        title: "Módulo 1",
+        lessons: aulas.map((t, i) => ({
+          id: `${id}-l${i + 1}`,
+          title: t,
+          description: "",
+          durationMinutes: 40 + i * 7,
+          thumbnailUrl: null,
+          comingSoon: false,
+          progressPct: 0,
+        })),
+      },
+    ],
+  };
+}
 
 export const demoCourses: DemoCourse[] = [
   {
-    id: "c1",
-    slug: "fundamentos-da-performance",
-    title: "Fundamentos da Performance",
-    description: "A base do método: diagnóstico, metas e rotina de alta performance.",
+    id: "metodo",
+    slug: "metodo-doutor-performance",
+    title: "Método Doutor Performance",
+    subtitle: null,
+    description: "O passo a passo para estruturar, escalar e tornar sua clínica mais lucrativa.",
+    coverUrl: "/img/destaque-mentores.jpg",
+    featured: true,
+    badge: "NOVO CURSO",
     hasAccess: true,
     modules: [
       {
-        id: "m1",
-        title: "Módulo 1 · Diagnóstico",
-        lessons: [
-          { id: "l1", title: "Boas-vindas e como usar a plataforma", description: "Um tour pela plataforma e pelo método.", durationMinutes: 8, completed: true },
-          { id: "l2", title: "Onde você está hoje", description: "Ferramenta de diagnóstico inicial.", durationMinutes: 42, completed: true },
-          { id: "l3", title: "Definindo suas metas", description: "Como transformar objetivos em metas claras.", durationMinutes: 55, completed: false },
-        ],
-      },
-      {
-        id: "m2",
-        title: "Módulo 2 · Rotina",
-        lessons: [
-          { id: "l4", title: "Planejamento semanal", description: "Estrutura de uma semana de alta performance.", durationMinutes: 61, completed: false },
-          { id: "l5", title: "Energia e foco", description: "Hábitos que sustentam a performance.", durationMinutes: 48, completed: false },
-        ],
+        id: "metodo-m1",
+        title: "Método Doutor Performance",
+        lessons: metodo.map(([title, pct, soon], i) => ({
+          id: `l${i + 1}`,
+          title,
+          description: soon ? "" : "Aula gravada do Método Doutor Performance.",
+          durationMinutes: 45 + ((i * 11) % 30),
+          thumbnailUrl: `/img/aulas/aula-${String(i + 1).padStart(2, "0")}.jpg`,
+          comingSoon: soon,
+          progressPct: pct,
+        })),
       },
     ],
   },
-  {
-    id: "c2",
-    slug: "mentoria-em-grupo",
-    title: "Mentoria em Grupo · Encontros gravados",
-    description: "As gravações dos encontros ao vivo, organizadas por mês.",
-    hasAccess: true,
-    modules: [
-      {
-        id: "m3",
-        title: "Dezembro de 2026",
-        lessons: [
-          { id: "l6", title: "Encontro 1 · Planejamento de 2027", description: "Gravação do encontro ao vivo no Teams.", durationMinutes: 90, completed: false },
-        ],
-      },
-    ],
-  },
-  {
-    id: "c3",
-    slug: "lideranca-de-alta-performance",
-    title: "Liderança de Alta Performance",
-    description: "Curso avançado para quem lidera equipes.",
-    hasAccess: false,
-    modules: [
-      {
-        id: "m4",
-        title: "Módulo 1 · O líder como exemplo",
-        lessons: [
-          { id: "l7", title: "Introdução", description: "", durationMinutes: 20, completed: false },
-        ],
-      },
-    ],
-  },
+  trilha("gestao", "gestao-estrategica", "Gestão Estratégica", "da Clínica", "gestao-estrategica", ["Diagnóstico da clínica", "Indicadores que importam", "Planejamento anual"]),
+  trilha("captacao", "captacao-e-conversao", "Captação e Conversão", "de Pacientes", "captacao-conversao", ["Funil de captação", "Atendimento que converte"]),
+  trilha("produtividade", "produtividade-e-operacao", "Produtividade e Operação", "de Alta Performance", "produtividade-operacao", ["Agenda produtiva", "Processos da recepção"]),
+  trilha("expansao", "expansao-e-multiunidades", "Expansão e Multiunidades", "com Estrutura", "expansao-multiunidades", ["Quando abrir a segunda unidade", "Padronização"]),
+  trilha("lideranca", "lideranca-e-cultura", "Liderança e Cultura", "de Excelência", "lideranca-cultura", ["O líder como exemplo", "Cultura de alta performance"]),
 ];
 
-function daysFromNow(days: number, hour: number) {
+function nextWeekday(weekday: number, hour: number) {
   const d = new Date();
-  d.setDate(d.getDate() + days);
-  d.setHours(hour, 0, 0, 0);
+  d.setUTCHours(hour + 3, 0, 0, 0); // hora de Brasília
+  const diff = (weekday - d.getUTCDay() + 7) % 7 || 7;
+  d.setUTCDate(d.getUTCDate() + diff);
   return d.toISOString();
 }
 
 export const demoEvents: EventItem[] = [
-  { id: "e1", title: "Mentoria em grupo · Encontro 2", description: "Revisão das metas do mês.", startsAt: daysFromNow(3, 19), durationMinutes: 90, meetingUrl: "https://teams.microsoft.com/", recordingLessonId: null },
-  { id: "e2", title: "Sessão individual", description: "Acompanhamento 1:1.", startsAt: daysFromNow(8, 10), durationMinutes: 60, meetingUrl: "https://teams.microsoft.com/", recordingLessonId: null },
+  { id: "e1", title: "Encontro ao vivo · Mentoria em grupo", description: "Encontro semanal da comunidade no Teams.", startsAt: nextWeekday(1, 20), durationMinutes: 90, meetingUrl: "https://teams.microsoft.com/", recordingLessonId: null },
+  { id: "e2", title: "Hot seat · Gestão financeira", description: "Análise ao vivo de casos dos mentorados.", startsAt: nextWeekday(4, 20), durationMinutes: 60, meetingUrl: "https://teams.microsoft.com/", recordingLessonId: null },
 ];
 
 export const demoAnnouncements: Announcement[] = [
-  { id: "a1", title: "Bem-vindo à plataforma!", body: "Aqui ficam as aulas, as gravações dos encontros e a agenda. Comece pelo curso Fundamentos da Performance.", createdAt: daysFromNow(-1, 9), authorName: "Dr. Performance" },
+  { id: "a1", title: "Bem-vindo à área de membros!", body: "Aqui ficam as aulas, as gravações dos encontros, os materiais e a agenda. Comece pelo Método Doutor Performance.", createdAt: "2026-12-12T12:00:00.000Z", authorName: "Doutor Performance" },
+];
+
+export const demoFolders: (MaterialFolder & { files: string[] })[] = [
+  { id: "f1", title: "Contratos", description: "Modelos de contratos para a sua operação.", icon: "contract", fileCount: 4, files: ["Contrato de sociedade.docx", "Contrato de locação de sala.docx", "Termo de confidencialidade.docx", "Distrato.docx"] },
+  { id: "f2", title: "Contratos – Recepção", description: "Modelos de contrato e função.", icon: "team", fileCount: 2, files: ["Contrato de recepcionista (CLT).docx", "Descrição de função – recepção.pdf"] },
+  { id: "f3", title: "Contratos – Fisioterapeutas", description: "Modelos de contrato de prestação de serviço.", icon: "therapy", fileCount: 3, files: ["Contrato de prestação de serviço.docx", "Contrato de parceria (percentual).docx", "Aditivo contratual.docx"] },
+  { id: "f4", title: "Contrato – Paciente", description: "Modelo de contrato de prestação de serviço (tratamento).", icon: "patient", fileCount: 2, files: ["Contrato de tratamento.docx", "Termo de consentimento.docx"] },
+  { id: "f5", title: "Cartas e Boas-vindas", description: "Modelos de carta de boas-vindas (pacientes e equipe).", icon: "welcome", fileCount: 3, files: ["Boas-vindas paciente.docx", "Boas-vindas equipe.docx", "Mensagens para WhatsApp.pdf"] },
+  { id: "f6", title: "Atestados e Declarações", description: "Modelos de atestados, atestado de comparecimento e declarações.", icon: "certificate", fileCount: 4, files: ["Atestado.docx", "Atestado de comparecimento.docx", "Declaração de tratamento.docx", "Declaração de horas.docx"] },
+  { id: "f7", title: "Relatórios e Indicadores", description: "Modelos de relatórios de desempenho e gestão.", icon: "chart", fileCount: 3, files: ["Painel de indicadores.xlsx", "Relatório mensal.pptx", "Metas da equipe.xlsx"] },
+  { id: "f8", title: "Tabela Financeira", description: "Referências de valores – Pessoa Física e Pessoa Jurídica.", icon: "money", fileCount: 2, files: ["Tabela PF.pdf", "Tabela PJ.pdf"] },
 ];
