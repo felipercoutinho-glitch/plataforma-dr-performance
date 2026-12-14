@@ -31,9 +31,11 @@ export default async function MaterialsPage({ searchParams }: PageProps<"/app/ma
             <div className="min-w-0 flex-1">
               <h2 className="font-display text-[17px] font-semibold leading-tight sm:text-xl">{f.title}</h2>
               {f.description && <p className="text-[13px] text-foreground/85 sm:text-sm">{f.description}</p>}
-              <p className="mt-1.5 flex items-center gap-1.5 text-sm text-foreground/85">
-                <FileText className="h-4 w-4" strokeWidth={1.5} /> {f.fileCount} {f.fileCount === 1 ? "arquivo" : "arquivos"}
-              </p>
+              {f.fileCount > 0 && (
+                <p className="mt-1.5 flex items-center gap-1.5 text-sm text-foreground/85">
+                  <FileText className="h-4 w-4" strokeWidth={1.5} /> {f.fileCount} {f.fileCount === 1 ? "arquivo" : "arquivos"}
+                </p>
+              )}
             </div>
             <ChevronRight className="h-6 w-6 shrink-0 text-gold" />
           </Link>

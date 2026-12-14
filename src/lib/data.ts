@@ -170,11 +170,14 @@ export async function getCourse(slug: string): Promise<CourseDetail | null> {
   return (await loadCourses()).find((c) => c.slug === slug) ?? null;
 }
 
-/** Todas as aulas dos cursos liberados, na ordem, para a tela "Minhas Aulas". */
+/** Todas as aulas dos cursos liberados (e as "em breve" de todos), na ordem, para a tela "Minhas Aulas". */
 export async function listMyLessons(): Promise<LessonCard[]> {
-  const courses = (await loadCourses()).filter((c) => c.hasAccess);
+  // Cursos sem acesso ainda mostram as aulas "em breve", para a grade ficar completa.
+  const courses = await loadCourses();
   return courses.flatMap((c) =>
-    c.modules.flatMap((m) => m.lessons.map((l) => ({ ...l, courseSlug: c.slug, courseTitle: c.title }))),
+    c.modules.flatMap((m) =>
+      m.lessons.filter((l) => c.hasAccess || l.comingSoon).map((l) => ({ ...l, courseSlug: c.slug, courseTitle: c.title })),
+    ),
   );
 }
 

@@ -450,3 +450,16 @@ export async function deleteMaterialFile(fileId: string) {
   await supabase.from("material_files").delete().eq("id", fileId);
   done(path);
 }
+
+/** Monta cursos, aulas "em breve" e pastas de materiais conforme as telas aprovadas. */
+export async function seedLayoutAction() {
+  await requireAdmin();
+  if (isDemoMode) back("/admin", "demo");
+  const { seedLayout } = await import("@/lib/setup/seed");
+  try {
+    await seedLayout();
+  } catch (e) {
+    back("/admin", "erro", e instanceof Error ? e.message : String(e));
+  }
+  done("/admin");
+}

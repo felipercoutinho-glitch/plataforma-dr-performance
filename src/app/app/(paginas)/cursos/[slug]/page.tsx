@@ -18,7 +18,9 @@ export default async function CoursePage({ params }: PageProps<"/app/cursos/[slu
           {course.title} {course.subtitle && <span className="text-gold-gradient">{course.subtitle}</span>}
         </h1>
         {course.description && <p className="mt-3 max-w-2xl text-lg text-foreground/85">{course.description}</p>}
-        {course.hasAccess ? (
+        {course.totalLessons === 0 ? (
+          <p className="mt-5 max-w-xl rounded-xl border border-gold/40 bg-gold/10 p-3 text-sm">As aulas desta trilha serão liberadas em breve.</p>
+        ) : course.hasAccess ? (
           <div className="mt-5 flex max-w-md items-center gap-3">
             <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-gold-gradient" style={{ width: `${pct}%` }} /></div>
             <span className="text-sm text-foreground/85">{course.completedLessons} de {course.totalLessons} aulas</span>

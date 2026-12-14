@@ -276,3 +276,7 @@ create policy "imagens: admin envia" on storage.objects for insert
   with check (bucket_id = 'imagens' and public.is_admin());
 create policy "imagens: admin apaga" on storage.objects for delete
   using (bucket_id = 'imagens' and public.is_admin());
+
+-- Aulas "em breve" aparecem para todos os logados (cinza, com cadeado)
+create policy "aulas em breve: logados veem" on public.lessons for select
+  using (auth.uid() is not null and published and coming_soon);
