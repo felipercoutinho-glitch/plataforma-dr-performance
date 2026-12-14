@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Doutor Performance Mentoring",
-    short_name: "Dr. Performance",
+    name: "DP Mentoring",
+    short_name: "DP Mentoring",
     description: "Aulas, encontros e comunidade da mentoria Dr. Performance.",
     start_url: "/app",
     display: "standalone",

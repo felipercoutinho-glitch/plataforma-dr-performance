@@ -8,7 +8,8 @@ const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"
 export const metadata: Metadata = {
   title: { default: "Doutor Performance Mentoring", template: "%s · Doutor Performance" },
   description: "Área exclusiva do mentorado Doutor Performance Mentoring.",
-  appleWebApp: { capable: true, title: "Dr. Performance", statusBarStyle: "black-translucent" },
+  applicationName: "DP Mentoring",
+  appleWebApp: { capable: true, title: "DP Mentoring", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {
