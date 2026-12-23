@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Painel trazido pronto do Manual de Operação (código corrido, sem módulos):
+    "public/gestao-ui/painel.js",
+    "public/gestao-ui/comando.js",
+    "public/gestao-ui/pdfjs/**",
   ]),
 ]);
 

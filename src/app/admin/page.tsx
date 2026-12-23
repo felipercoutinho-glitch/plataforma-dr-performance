@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, PlayCircle, Users, type LucideIcon } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, Gauge, PlayCircle, Users, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminTitle, btnPrimary, btnSecondary, Card, tone } from "@/components/admin-ui";
@@ -44,6 +44,17 @@ export default async function AdminOverview() {
         <AdminTitle title="Visão geral" subtitle="Mentorandos, contratos, aulas e encontros da mentoria." />
         <Link href="/admin/mentorandos" className={btnPrimary}>Cadastrar mentorando</Link>
       </div>
+
+      <Link href="/admin/gestao/painel" className="card-gold lift rise group flex items-center gap-4 p-5">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold/15 text-gold-light">
+          <Gauge className="h-6 w-6" strokeWidth={1.6} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-[18px] font-medium">Painel da mentoria</span>
+          <span className="mt-0.5 block text-[14px] leading-snug text-foreground/70">Funil, agenda, financeiro, contratos e metas.</span>
+        </span>
+        <ArrowUpRight className="h-5 w-5 shrink-0 text-foreground/40 transition group-hover:text-gold-light" />
+      </Link>
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <Kpi i={0} href="/admin/mentorandos" icon={Users} value={active.length} label="Mentorandos ativos" note={plural(people.length, "cadastrado", "cadastrados")} />

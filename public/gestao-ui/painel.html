@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Gestão da mentoria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gestao-ui/painel.css">
+<link rel="stylesheet" href="/gestao-ui/comando.css">
+<link rel="stylesheet" href="/gestao-ui/plataforma.css">
+</head>
+<body>
+<nav><div class="in" id="nav">
+<a href="#painel">Painel</a><a href="#agenda">Agenda</a><a href="#leads">Leads</a><a href="#mentorandos">Mentorandos</a><a href="#financeiro">Financeiro</a><a href="#plano">Planejamento estratégico</a><a href="#contratos">Contratos e formulários</a><a href="#figurinhas">Figurinhas</a><a href="#artes">Logo e artes</a><a href="#metodologia">Metodologia</a><a href="#atividade">Atividade</a>
+</div></nav>
+<main>
+<div class="aviso" id="status">Carregando os dados do painel...</div>
+
+<section data-v="painel">
+<h2>Funil e próximos passos</h2>
+<div class="kpis" id="kpis"></div>
+<div id="plConv"></div>
+<div id="plResumo"></div>
+<div class="grid2">
+<div class="card"><h3>Precisa de atenção</h3><ul class="lista" id="alertas"></ul></div>
+<div class="card"><h3>Próximas reuniões</h3><ul class="lista" id="proximas"></ul></div>
+<div class="card"><h3>Leads por temperatura</h3><div id="funil"></div></div>
+<div class="card"><h3>Últimas reuniões registradas</h3><ul class="lista" id="ultimos"></ul></div>
+</div>
+</section>
+
+<section data-v="agenda">
+<h2>Agenda de reuniões</h2>
+<div class="cal"><div class="calbar"><div class="linha"><button type="button" class="sec peq" id="calAnt" aria-label="Anterior">Anterior</button><button type="button" class="sec peq" id="calHoje">Hoje</button><button type="button" class="sec peq" id="calProx" aria-label="Próximo">Próximo</button></div><h3 id="calTit"></h3><div class="linha"><button type="button" class="sec peq" data-modo="mes">Mês</button><button type="button" class="sec peq" data-modo="semana">Semana</button><button type="button" class="sec peq" data-modo="dia">Dia</button></div></div>
+<div id="calCorpo"></div>
+<div class="legenda"><span><i style="background:#3cc4b0"></i>Ligação lead</span><span><i style="background:#0f7d6f"></i>Call lead</span><span><i style="background:#063f38"></i>Mentoria onboard (início)</span><span><i style="background:#3f8a3a"></i>Mentoria regular (semanal, 12 meses)</span><span><i style="background:#9bb33d"></i>Mentoria estruturação (8 primeiras semanas)</span><span><span class="sig F">F</span> agendado pelo Dr. Felipe Coutinho</span><span><span class="sig M">M</span> agendado pelo Dr. Moisés Rodrigues</span></div></div>
+<div class="grid2">
+<div class="card so-escrita"><h3 id="agTitulo">Agendar reunião</h3>
+<form id="fAg">
+<input type="hidden" name="id">
+<div class="campos">
+<label>Pessoa<select name="pid" required></select></label>
+<label class="novoNome" hidden>Nome completo<input name="novoNome" autocomplete="off"></label>
+<label>Tipo<select name="tipo" required></select></label>
+<label>Data<input type="date" name="data" required></label>
+<label>Hora (Cuiabá)<input type="time" name="hora"></label>
+<label>Status<select name="status"></select></label>
+</div>
+<fieldset><legend>Sócios na reunião</legend><div class="linha" id="agSocios"></div></fieldset>
+<label>Observação<input name="obs" autocomplete="off"></label>
+<p style="font-size:13px;color:var(--cinza);margin:0">Pode agendar com data passada (retroativo): ao salvar, o registro da ata abre em seguida.</p>
+<div class="linha"><button type="submit">Salvar na agenda</button><button type="button" class="sec" id="agLimpar">Limpar</button></div>
+<div class="msg" id="agMsg"></div>
+</form></div>
+<div class="card"><h3>Agendadas (atrasadas e próximos 14 dias)</h3><ul class="lista" id="agLista"></ul>
+<h3 style="margin-top:18px">Realizadas e outras</h3><ul class="lista" id="agPassadas"></ul></div>
+</div>
+</section>
+
+<section data-v="leads">
+<h2>Leads</h2>
+<div class="kpis" id="lKpis"></div>
+<div class="card" style="margin-bottom:18px"><h3>Relação de leads</h3><p class="s">Todas as pessoas com quem conversamos, com as datas da ligação e da call tiradas da agenda. Clique no nome para abrir o histórico do lead; clique de novo para recolher.</p><div id="lRel"></div></div>
+<div class="card" style="margin-bottom:18px"><div class="linha" style="justify-content:space-between"><h3 style="margin:0">Reuniões com leads</h3><span class="linha so-escrita"><button class="peq sec" data-agnovo="leads">Agendar reunião</button><button class="peq" data-regnovo="leads">Registrar ata de reunião</button></span></div><ul class="lista" id="reun-leads"></ul></div>
+
+<div class="grid2" style="margin-bottom:18px">
+<div class="card"><h3>Religar: os mais aquecidos primeiro</h3><ul class="lista" id="religar"></ul></div>
+<div class="card"><h3>Classificação dos leads</h3><div id="lClass"></div></div>
+</div>
+<div class="barra">
+<input id="busca" type="search" placeholder="Buscar pelo nome" aria-label="Buscar pelo nome">
+<select id="fClass" aria-label="Filtrar por classificação"><option value="">Todas as classificações</option><option>Aguardando agendamento da ligação</option><option>Aguardando agendamento da call</option><option>Call realizada: em negociação</option><option>Entrou na mentoria</option><option>Não era o momento</option></select>
+<select id="fTemp" aria-label="Filtrar por temperatura"><option value="">Todas as temperaturas</option><option>Quente</option><option>Morno</option><option>Frio</option></select>
+<button type="button" id="novaPessoa" class="so-escrita">Novo lead</button>
+</div>
+<div class="card"><h3>Lista de leads (ordem alfabética)</h3><p class="s">Clique no nome para abrir os dados da ligação e da call; clique de novo ou em Recolher para fechar.</p><div id="pessoas"></div></div>
+</section>
+
+<section data-v="mentorandos">
+<h2>Mentorandos</h2>
+<div class="kpis" id="mKpis"></div>
+
+
+<div class="mgrid" id="mGrid"></div>
+</section>
+
+<section data-v="ficha"><div id="ficha"></div></section>
+
+<section data-v="figurinhas">
+<h2>Figurinhas</h2>
+<p style="margin-top:-6px;opacity:.85">Figurinhas animadas e estáticas da Dr. Performance Mentoring para WhatsApp e Instagram. Toque em Baixar para salvar o arquivo.</p>
+<div class="galeria" id="figs"></div>
+</section>
+
+<section data-v="artes">
+<h2>Logo e artes</h2>
+<div class="galeria" id="artes"></div>
+<h3 style="margin-top:22px;color:var(--bronze2);font-weight:400">Boas-vindas dos mentorandos</h3>
+<div class="galeria" id="boas"></div>
+</section>
+
+<section data-v="registrar">
+<button type="button" class="sec peq" id="regVoltar">Voltar</button>
+<h2 id="regTitulo">Registrar ata de reunião</h2>
+<div class="aviso"><b>Áudio da call:</b> esta página não recebe nem transcreve arquivos de áudio. Transcreva a gravação no aplicativo que a fez (transcrição automática do Google Meet, do Zoom ou do gravador do celular) e cole o texto no campo Transcrição, ou envie o arquivo de texto (.txt, .srt, .vtt).</div>
+<div class="card so-escrita">
+<form id="fReg">
+<input type="hidden" name="id"><input type="hidden" name="agendaId">
+<div class="campos">
+<label>Pessoa<select name="pid" required></select></label>
+<label class="novoNome" hidden>Nome completo<input name="novoNome" autocomplete="off"></label>
+<label>Tipo<select name="tipo" required></select></label>
+<label>Data<input type="date" name="data" required></label>
+<label>Hora (Cuiabá)<input type="time" name="hora"></label>
+<label>Gravado por<select name="gravadoPor"><option value="">Sem gravação</option></select></label>
+<label>Desfecho<select name="desfecho" required></select></label>
+</div>
+<fieldset><legend>Participantes</legend><div class="linha" id="regSocios"></div>
+<label style="margin-top:8px">Outros participantes <small>(nome completo, separados por vírgula)</small><input name="outros" autocomplete="off"></label></fieldset>
+<label>Transcrição da call <small id="tCont"></small>
+<textarea name="transcricao" class="grande" placeholder="Cole aqui o texto da transcrição"></textarea></label>
+<div class="linha"><label class="btn sec" style="display:inline-flex;align-items:center;color:var(--tinta);font-weight:500">Enviar arquivo de texto<input type="file" id="arqT" accept=".txt,.srt,.vtt,.md,text/plain" hidden></label>
+<button type="button" class="sec" id="organizar" hidden>Organizar com IA</button><span class="msg" id="orgMsg"></span></div>
+<label>Resumo em 5 linhas <small>(situação, avanço, bloqueio, decisão, próximo passo)</small>
+<span class="linha"><textarea name="resumo" required style="flex:1"></textarea><button type="button" class="sec mic" data-alvo="resumo" hidden aria-label="Ditar o resumo">Ditar</button></span></label>
+<label>Principais pontos discutidos<span class="linha"><textarea name="pontos" style="flex:1"></textarea><button type="button" class="sec mic" data-alvo="pontos" hidden aria-label="Ditar os pontos">Ditar</button></span></label>
+<label>Plano de ação <small>(ação, responsável, prazo)</small><textarea name="plano"></textarea></label>
+<div class="campos">
+<label>Próximo passo<input name="proximoPasso" autocomplete="off"></label>
+<label>Data do próximo passo<input type="date" name="dataProximo"></label>
+<label>Temperatura do lead<select name="temperatura"><option value="">Manter</option><option>Quente</option><option>Morno</option><option>Frio</option></select></label>
+<label>Etapa no funil<select name="etapa"><option value="">Manter</option></select></label>
+</div>
+<fieldset id="agProx"><legend>Agendar a próxima reunião (opcional)</legend>
+<div class="campos"><label>Tipo<select name="pTipo"><option value="">Não agendar agora</option></select></label>
+<label>Data<input type="date" name="pData"></label><label>Hora (Cuiabá)<input type="time" name="pHora"></label></div></fieldset>
+<div class="linha"><button type="submit" id="regBtn">Salvar registro</button><button type="button" class="sec" id="regLimpar">Limpar formulário</button></div>
+<div class="msg" id="regMsg"></div>
+</form>
+</div>
+</section>
+
+<section data-v="financeiro">
+<h2>Financeiro da Dr. Performance Mentoring</h2>
+<p class="aviso">Dados financeiros confidenciais, de uso exclusivo dos sócios. Exclusões só pelo Dr. Felipe Coutinho.</p>
+<div id="finCorpo"><p class="s">Carregando o financeiro...</p></div>
+</section>
+
+<section data-v="plano">
+<h2>Planejamento estratégico</h2>
+<p class="aviso">Metas, funil, ações e tarefas dos sócios Dr. Felipe Coutinho e Dr. Moisés Rodrigues. Dados confidenciais. Exclusões só pelo Dr. Felipe Coutinho.</p>
+<div id="plCorpo"><p class="s">Carregando o planejamento...</p></div>
+</section>
+
+<section data-v="contratos">
+<h2>Contratos e formulários</h2>
+<p class="s">Um espaço por mentorando: formulário enviado e recebido, respostas coladas, documentos e contrato. Confidencial (LGPD): só os sócios veem.</p>
+<div id="ctrCorpo"></div>
+</section>
+
+<section data-v="metodologia">
+<h2>Metodologia e regras</h2>
+<div class="card cartoes"><h3 style="margin-top:0">Cartões de bolso: ligação e call</h3><p class="s" style="margin:0 0 10px">Roteiro de bolso para a ligação de qualificação e para a call por videochamada, nas cores da Dr. Performance Mentoring. Use os botões Anterior e Próxima, ou as setas do teclado, para passar as páginas.</p><div class="barra" id="cartNav"></div><div id="cartView"></div></div>
+<h3>Documentos da metodologia</h3>
+<div class="barra" id="docsNav"></div>
+<div class="doc" id="docView"></div>
+</section>
+
+<section data-v="atividade">
+<h2>Atividade no painel</h2>
+<div class="aviso">Toda gravação feita no painel fica registrada aqui, com quem salvou, a data e a versão anterior. Só o Dr. Felipe Coutinho pode restaurar uma versão.</div>
+<div class="card"><ul class="lista hist" id="hist"></ul></div>
+</section>
+<p class="fundo">Dados de leads e mentorandos são confidenciais (LGPD). Português formal; nunca prometer resultado garantido.</p>
+</main>
+<script type="application/json" id="dpdocs">[]</script>
+<script type="application/json" id="docs">[]</script>
+<script type="application/json" id="gal">{"figs":[],"artes":[],"boas":[]}</script>
+<script type="application/json" id="cards">[]</script>
+<script src="/gestao-ui/ponte.js"></script>
+</body>
+</html>
