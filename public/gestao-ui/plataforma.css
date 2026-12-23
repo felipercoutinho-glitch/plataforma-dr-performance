@@ -1,0 +1,28 @@
+/* Ajustes do painel de gestão dentro da plataforma: o menu e o topo são os do administrador. */
+html{background:#060607}
+body{min-height:100dvh;background:radial-gradient(1100px 700px at 90% -10%,rgba(217,167,74,.11),transparent 60%),#060607;background-attachment:fixed}
+[hidden]{display:none!important}
+html:not(.mm-claro) .lnkc{color:#e2c49f!important}
+body>nav{display:none}
+main{padding-top:28px;padding-bottom:64px}
+.sig.O{background:#3a3027;color:#f6e3c8;border:1px solid #6b5640;width:auto;min-width:18px;padding:0 4px;border-radius:9px}
+.btnlink[aria-disabled]{opacity:.55;pointer-events:none}
+#semRede{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:80;background:#7a2e22;color:#fff;border-radius:99px;padding:8px 16px;font-size:14px;max-width:calc(100vw - 24px);text-align:center}
+#mmPalBtn{bottom:22px;left:auto;right:20px}
+#mmTema{bottom:74px;left:auto;right:20px}
+[data-ctrgera] fieldset{margin-top:4px}
+[data-ctrgera] input{min-height:44px}
+#plCorpo .kpi .n{font-size:clamp(24px,2.3vw,34px);white-space:nowrap}
+.tag.alerta{white-space:normal}
+@media(max-width:700px){
+/* Mês no celular: cada reunião vira uma faixa com a hora; os detalhes abrem ao tocar ou na semana. */
+.mes .ev{padding:3px 0;min-height:22px;font-size:11px;text-align:center;border-left-width:0;overflow:hidden}
+.mes .ev b{font-size:0;line-height:0}
+.mes .ev .hh{font-size:10px;letter-spacing:-.02em;line-height:16px;white-space:nowrap}
+}
+@media(max-width:767px){
+main{padding:18px 14px calc(150px + env(safe-area-inset-bottom,0px))}
+#mmPalBtn{display:none!important}
+#mmTema{display:none!important}
+#verComp{padding:8px}
+}

@@ -19,26 +19,29 @@ const statusTone = { active: tone.ok, expiring: tone.warn, expired: tone.bad, bl
 export default async function MenteesPage({ searchParams }: PageProps<"/admin/mentorandos">) {
   const [mentees, courses, now] = await Promise.all([listMentees(), listAdminCourses(), currentTime()]);
   const list = mentees.filter((m) => m.role === "mentee");
+  // Vindo da ficha do painel de gestão, o cadastro já chega preenchido.
+  const q = await searchParams;
+  const inicial = (k: string) => (typeof q[k] === "string" ? q[k] : undefined);
 
   return (
     <div className="space-y-6">
-      <AdminTitle title="Mentorandos" subtitle="Cadastre o login, libere os cursos e controle a data de fim do contrato." />
+      <AdminTitle title="Logins e acessos" subtitle="Cadastre o login, libere os cursos e controle a data de fim do contrato." />
       <Notice searchParams={searchParams} />
 
       <Card title="Cadastrar mentorando">
         <form action={addMentee} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Nome completo">
-              <input name="name" required className={inputCls} />
+              <input name="name" required defaultValue={inicial("nome")} className={inputCls} />
             </Field>
             <Field label="E-mail (será o login)">
-              <input name="email" type="email" required className={inputCls} />
+              <input name="email" type="email" required defaultValue={inicial("email")} className={inputCls} />
             </Field>
             <Field label="Senha inicial" hint="Mínimo de 8 caracteres. Envie ao mentorando junto com o e-mail.">
               <input name="password" type="text" required minLength={8} autoComplete="off" className={inputCls} />
             </Field>
             <Field label="Fim do contrato" hint="O acesso se encerra sozinho nesta data. Deixe vazio para sem vencimento.">
-              <input name="access_until" type="date" className={inputCls} />
+              <input name="access_until" type="date" defaultValue={inicial("fim")} className={inputCls} />
             </Field>
           </div>
           <fieldset>
