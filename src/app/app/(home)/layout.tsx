@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { AccountFooter, DrawerFooter, HeaderIcons, IsAdmin } from "@/components/shell/header-icons";
 import { BottomBar, MenuDrawer, RailLinks, SidebarLinks } from "@/components/shell/nav-client";
+import { MobileHeader } from "@/components/shell/mobile-header";
 import { Wordmark } from "@/components/wordmark";
 
 /** Página inicial: menu lateral (computador), barra de ícones (tablet) e barra inferior (celular). */
@@ -8,9 +10,9 @@ export default function HomeShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex flex-1">
       {/* Computador: menu lateral completo */}
-      <aside className="sticky top-0 hidden h-svh w-[260px] shrink-0 flex-col border-r border-white/10 bg-[#0a0a0a] px-4 py-8 lg:flex">
-        <div className="mb-12 flex justify-center">
-          <Wordmark layout="stack" size="side" />
+      <aside className="sticky top-0 hidden h-svh w-[256px] shrink-0 flex-col overflow-y-auto border-r border-white/8 bg-[#09090b] px-4 pb-5 pt-[calc(28px+var(--safe-top))] lg:flex">
+        <div className="mb-9 flex justify-center">
+          <Link href="/app" aria-label="Início"><Wordmark layout="stack" size="side" /></Link>
         </div>
         <Suspense fallback={null}>
           <SidebarLinks />
@@ -23,19 +25,20 @@ export default function HomeShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Tablet: barra de ícones */}
-      <aside className="sticky top-0 hidden h-svh w-[124px] shrink-0 flex-col items-center rounded-r-2xl border-r border-white/10 bg-[#0c0c0c] py-12 md:flex lg:hidden">
+      <aside className="sticky top-0 hidden h-svh w-[104px] shrink-0 flex-col items-center overflow-y-auto border-r border-white/8 bg-[#09090b] pb-6 pt-[calc(28px+var(--safe-top))] md:flex lg:hidden">
         <Suspense fallback={null}>
           <RailLinks />
         </Suspense>
       </aside>
 
       <div className="relative min-w-0 flex-1">
-        <div className="absolute right-4 top-4 z-20 sm:right-8 sm:top-6">
+        <MobileHeader />
+        <div className="absolute right-8 top-[calc(24px+var(--safe-top))] z-20 hidden md:block">
           <Suspense fallback={null}>
             <HeaderIcons />
           </Suspense>
         </div>
-        <main className="pb-28 md:pb-10">{children}</main>
+        <main className="pb-[calc(112px+var(--safe-bottom))] md:pb-12">{children}</main>
       </div>
 
       <Suspense fallback={null}>

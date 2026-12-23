@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { btnDanger, btnPrimary, btnSecondary, Card, Field, inputCls, Notice } from "@/components/admin-ui";
+import { AdminTitle, btnDanger, btnPrimary, btnSecondary, Card, Field, inputCls, Notice } from "@/components/admin-ui";
 import { getAdminCourse, listAdminCourses, listAdminEvents } from "@/lib/admin-data";
 import { formatDateTime, formatMinutes } from "@/lib/format";
 import { createEvent, deleteEvent, setEventRecording } from "../actions";
@@ -13,7 +13,7 @@ export default async function AdminAgenda({ searchParams }: PageProps<"/admin/ag
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Agenda de encontros</h1>
+      <AdminTitle title="Agenda de encontros" subtitle="Encontros ao vivo, link do Teams e gravações." />
       <Notice searchParams={searchParams} />
 
       <Card title="Novo encontro">
@@ -52,12 +52,12 @@ export default async function AdminAgenda({ searchParams }: PageProps<"/admin/ag
 
       <Card title="Encontros">
         {events.length === 0 && <p className="text-sm text-muted">Nenhum encontro cadastrado.</p>}
-        <ul className="divide-y divide-border -my-3">
+        <ul className="divide-y divide-white/8 -my-3">
           {events.map((e) => (
             <li key={e.id} className="py-4 space-y-3">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs font-medium text-accent uppercase tracking-wide">{formatDateTime(e.startsAt)} · {formatMinutes(e.durationMinutes)}</p>
+                  <p className="text-[13px] font-medium text-gold-light">{formatDateTime(e.startsAt)} · {formatMinutes(e.durationMinutes)}</p>
                   <p className="font-medium">{e.title}</p>
                 </div>
                 <form action={deleteEvent.bind(null, e.id)}>

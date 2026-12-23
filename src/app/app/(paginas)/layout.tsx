@@ -1,17 +1,23 @@
 import { Suspense } from "react";
 import { DrawerFooter, HeaderIcons, IsAdmin } from "@/components/shell/header-icons";
-import { HamburgerButton, MenuDrawer, TopTabs } from "@/components/shell/nav-client";
+import { BottomBar, MenuDrawer, TopTabs } from "@/components/shell/nav-client";
+import { MobileHeader } from "@/components/shell/mobile-header";
 import { Wordmark } from "@/components/wordmark";
+import Image from "next/image";
 import Link from "next/link";
 
-/** Páginas internas: menu superior (computador) e menu + abas (celular). */
+/** Páginas internas: menu superior (tablet e computador) e barra inferior (celular). */
 export default function PagesShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex flex-1 flex-col">
-      <header className="sticky top-0 z-30 border-b border-white/15 bg-[#080808]/95 backdrop-blur">
-        {/* Computador e tablet */}
-        <div className="mx-auto hidden h-[88px] max-w-[1400px] items-center justify-between gap-6 px-8 md:flex">
-          <Link href="/app"><Wordmark size="md" /></Link>
+      <MobileHeader />
+      {/* Tablet e computador: menu superior */}
+      <header className="glass sticky top-0 z-30 hidden border-b border-white/8 pt-(--safe-top) md:block">
+        <div className="mx-auto flex h-[76px] max-w-[1400px] items-center justify-between gap-4 px-6 lg:px-8">
+          <Link href="/app" aria-label="Voltar ao início" className="shrink-0">
+            <span className="hidden xl:block"><Wordmark size="md" /></span>
+            <Image src="/img/logo-dp.png" alt="DP" width={87} height={38} className="xl:hidden" />
+          </Link>
           <Suspense fallback={null}>
             <TopTabs />
           </Suspense>
@@ -19,26 +25,10 @@ export default function PagesShell({ children }: { children: React.ReactNode }) 
             <HeaderIcons />
           </Suspense>
         </div>
-        {/* Celular */}
-        <div className="md:hidden">
-          <div className="flex items-center justify-between px-4 pt-3">
-            <Suspense fallback={null}>
-              <HamburgerButton />
-            </Suspense>
-            <Link href="/app"><Wordmark size="sm" /></Link>
-            <Suspense fallback={<div className="w-16" />}>
-              <HeaderIcons />
-            </Suspense>
-          </div>
-          <div className="mt-2">
-            <Suspense fallback={null}>
-              <TopTabs compact />
-            </Suspense>
-          </div>
-        </div>
       </header>
-      <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-8 sm:py-8">{children}</main>
+      <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 pb-[calc(116px+var(--safe-bottom))] pt-6 sm:px-6 md:pb-14 md:pt-9 lg:px-8">{children}</main>
       <Suspense fallback={null}>
+        <BottomBar />
         <IsAdmin>{(isAdmin) => <MenuDrawer isAdmin={isAdmin} footer={<DrawerFooter />} />}</IsAdmin>
       </Suspense>
     </div>

@@ -7,7 +7,7 @@ export function CourseCard({ course, className = "" }: { course: CourseSummary; 
   return (
     <Link
       href={`/app/cursos/${course.slug}`}
-      className={`group relative block aspect-[16/10] overflow-hidden rounded-2xl border border-gold/70 bg-surface-2 shadow-[0_0_18px_rgba(217,167,74,0.12)] transition hover:shadow-[0_0_26px_rgba(217,167,74,0.35)] ${className}`}
+      className={`lift group relative block aspect-[16/10] overflow-hidden rounded-[18px] border border-gold/30 bg-surface-2 ${className}`}
     >
       {course.coverUrl ? (
         <Image src={course.coverUrl} alt={[course.title, course.subtitle].filter(Boolean).join(" ")} fill sizes="(max-width: 768px) 60vw, 20vw" className="object-cover transition duration-300 group-hover:scale-[1.03]" />

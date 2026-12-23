@@ -43,8 +43,8 @@ export default async function LessonsPage({ searchParams }: PageProps<"/app/aula
         <div className="space-y-8">
           {groups.map((g) => (
             <section key={g.slug}>
-              {groups.length > 1 && <h2 className="mb-3 font-display text-xl font-semibold text-gold-light">{g.title}</h2>}
-              <div className="grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-7">
+              {groups.length > 1 && <h2 className="mb-3 font-display text-lg font-medium text-gold-light">{g.title}</h2>}
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4 xl:grid-cols-7">
                 {g.lessons.map((l) => (
                   <LessonTile key={l.id} lesson={l} />
                 ))}

@@ -20,6 +20,8 @@ export type AdminCourseRow = {
   published: boolean;
   modules: number;
   lessons: number;
+  /** Aulas já liberadas: publicadas e fora do "Em breve". */
+  released: number;
 };
 
 export type AdminLesson = {
@@ -133,14 +135,15 @@ export async function listAdminCourses(): Promise<AdminCourseRow[]> {
       published: true,
       modules: c.modules.length,
       lessons: c.modules.reduce((n, m) => n + m.lessons.length, 0),
+      released: c.modules.reduce((n, m) => n + m.lessons.filter((l) => !l.comingSoon).length, 0),
     }));
   }
   const supabase = await createClient();
   const { data } = await supabase
     .from("courses")
-    .select("id, slug, title, published, modules(id, lessons(id))")
+    .select("id, slug, title, published, modules(id, lessons(id, published, coming_soon))")
     .order("position")
-    .returns<{ id: string; slug: string; title: string; published: boolean; modules: { id: string; lessons: { id: string }[] }[] }[]>();
+    .returns<{ id: string; slug: string; title: string; published: boolean; modules: { id: string; lessons: { id: string; published: boolean; coming_soon: boolean }[] }[] }[]>();
   return (data ?? []).map((c) => ({
     id: c.id,
     slug: c.slug,
@@ -148,6 +151,7 @@ export async function listAdminCourses(): Promise<AdminCourseRow[]> {
     published: c.published,
     modules: c.modules.length,
     lessons: c.modules.reduce((n, m) => n + m.lessons.length, 0),
+    released: c.modules.reduce((n, m) => n + m.lessons.filter((l) => l.published && !l.coming_soon).length, 0),
   }));
 }
 

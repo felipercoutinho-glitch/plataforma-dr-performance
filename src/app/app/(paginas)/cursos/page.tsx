@@ -10,7 +10,7 @@ export default async function CoursesPage() {
   return (
     <div>
       <PageHeading title="Cursos" subtitle="Todos os cursos e módulos da mentoria." />
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-5">
         {courses.map((c) => (
           <div key={c.id} className="space-y-2">
             <CourseCard course={c} />

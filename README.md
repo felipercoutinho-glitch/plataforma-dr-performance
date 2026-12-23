@@ -39,8 +39,8 @@ Sem `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, a plata
 | `src/app/page.tsx` | Página inicial pública |
 | `src/app/entrar` | Login (link por e-mail ou senha) |
 | `src/app/app/(home)` | Início, com menu lateral (computador), barra de ícones (tablet) e barra inferior (celular) |
-| `src/app/app/(paginas)` | Minhas Aulas, Materiais, aula, cursos, agenda, comunidade e conta, com menu superior |
-| `src/app/admin` | Painel: cursos, aulas, mentorandos (login, senha, vencimento), materiais, agenda e avisos |
+| `src/app/app/(paginas)` | Minhas Aulas, Materiais, aula, cursos, agenda, comunidade e conta, com menu superior (tablet e computador) e barra inferior (celular) |
+| `src/app/admin` | Painel: visão geral com indicadores, cursos, aulas, mentorandos (login, senha, vencimento), materiais, agenda e avisos |
 | `public/img` | Logo, foto dos mentores, capas e imagens das aulas (recortes das telas aprovadas) |
 | `src/lib/data.ts` | Leitura de dados (Supabase ou dados de exemplo) |
 | `src/lib/bunny.ts` | Player do Bunny Stream com link assinado |

@@ -37,9 +37,9 @@ export default function FirstAccessPage() {
   return (
     <main className="relative flex-1 overflow-hidden bg-waves">
       <GoldWaves />
-      <div className="relative mx-auto flex min-h-svh max-w-md flex-col items-center justify-center gap-8 px-6 py-12">
+      <div className="relative mx-auto flex min-h-svh max-w-md flex-col items-center justify-center gap-8 px-5 pb-[calc(32px+var(--safe-bottom))] pt-[calc(32px+var(--safe-top))]">
         <Wordmark layout="stack" size="md" />
-        <div className="w-full rounded-[22px] border border-gold/60 bg-black/55 p-6 sm:p-8">
+        <div className="card-gold w-full p-5 sm:p-8">
           <h1 className="mb-4 text-center font-display text-2xl font-semibold">Primeiro acesso</h1>
           <Suspense fallback={<div className="h-48" />}>
             <Content />

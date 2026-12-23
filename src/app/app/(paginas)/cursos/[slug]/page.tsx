@@ -14,10 +14,10 @@ export default async function CoursePage({ params }: PageProps<"/app/cursos/[slu
     <div className="space-y-8">
       <div>
         <Link href="/app/cursos" className="inline-flex items-center gap-1 text-gold"><ChevronLeft className="h-5 w-5" /> Cursos</Link>
-        <h1 className="mt-3 font-display text-3xl font-bold sm:text-5xl">
+        <h1 className="mt-3 font-display text-3xl font-semibold leading-tight sm:text-[42px]">
           {course.title} {course.subtitle && <span className="text-gold-gradient">{course.subtitle}</span>}
         </h1>
-        {course.description && <p className="mt-3 max-w-2xl text-lg text-foreground/85">{course.description}</p>}
+        {course.description && <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-foreground/70">{course.description}</p>}
         {course.totalLessons === 0 ? (
           <p className="mt-5 max-w-xl rounded-xl border border-gold/40 bg-gold/10 p-3 text-sm">As aulas desta trilha serão liberadas em breve.</p>
         ) : course.hasAccess ? (
@@ -32,7 +32,7 @@ export default async function CoursePage({ params }: PageProps<"/app/cursos/[slu
       {course.modules.map((m) => (
         <section key={m.id}>
           {course.modules.length > 1 && <h2 className="mb-3 font-display text-xl font-semibold">{m.title}</h2>}
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-7">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4 xl:grid-cols-7">
             {m.lessons.map((l) =>
               course.hasAccess ? (
                 <LessonTile key={l.id} lesson={{ ...l, courseSlug: course.slug, courseTitle: course.title }} />

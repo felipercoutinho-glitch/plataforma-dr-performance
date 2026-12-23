@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { btnDanger, btnPrimary, Card, Field, inputCls, Notice } from "@/components/admin-ui";
+import { btnDanger, btnPrimary, Card, Field, fileCls, inputCls, Notice } from "@/components/admin-ui";
 import { getAdminLesson } from "@/lib/admin-data";
 import { deleteLesson, updateLesson } from "../../actions";
 
@@ -13,9 +13,9 @@ export default async function AdminLessonPage({ params, searchParams }: PageProp
   return (
     <div className="space-y-6">
       <div>
-        <Link href={`/admin/cursos/${lesson.courseId}`} className="text-sm text-brand hover:underline">← {lesson.courseTitle}</Link>
+        <Link href={`/admin/cursos/${lesson.courseId}`} className="inline-flex min-h-11 items-center text-[15px] text-gold-light hover:text-gold">← {lesson.courseTitle}</Link>
         <p className="text-sm text-muted mt-2">{lesson.moduleTitle}</p>
-        <h1 className="text-2xl font-semibold">{lesson.title}</h1>
+        <h1 className="font-display text-[26px] font-semibold leading-tight sm:text-[32px]">{lesson.title}</h1>
       </div>
       <Notice searchParams={searchParams} />
 
@@ -41,18 +41,18 @@ export default async function AdminLessonPage({ params, searchParams }: PageProp
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={lesson.thumbnailUrl} alt="" className="h-16 w-20 rounded-lg object-cover border border-border" />
               )}
-              <input name="thumb_file" type="file" accept="image/*" className="text-sm" />
+              <input name="thumb_file" type="file" accept="image/*" className={fileCls} />
             </div>
           </Field>
           <Field label="Materiais de apoio" hint='Um por linha, no formato "Nome | link". Ex.: Apostila do módulo 1 | https://...'>
             <textarea name="materials" rows={3} defaultValue={materials} className={inputCls} />
           </Field>
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" name="published" defaultChecked={lesson.published} className="h-4 w-4" />
+          <label className="flex min-h-11 items-center gap-3 text-[15px]">
+            <input type="checkbox" name="published" defaultChecked={lesson.published} className="h-5 w-5 shrink-0 accent-[#d9a74a]" />
             Publicada (visível para os mentorandos)
           </label>
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" name="coming_soon" defaultChecked={lesson.comingSoon} className="h-4 w-4" />
+          <label className="flex min-h-11 items-center gap-3 text-[15px]">
+            <input type="checkbox" name="coming_soon" defaultChecked={lesson.comingSoon} className="h-5 w-5 shrink-0 accent-[#d9a74a]" />
             Em breve (aparece com cadeado, ainda sem vídeo liberado)
           </label>
           <button className={btnPrimary}>Salvar aula</button>
@@ -60,7 +60,7 @@ export default async function AdminLessonPage({ params, searchParams }: PageProp
       </Card>
 
       <details className="text-sm">
-        <summary className="cursor-pointer text-muted">Excluir esta aula</summary>
+        <summary className="flex min-h-11 cursor-pointer items-center text-muted hover:text-foreground">Excluir esta aula</summary>
         <form action={deleteLesson.bind(null, lesson.courseId, lesson.id)} className="mt-3">
           <button className={btnDanger}>Excluir aula</button>
         </form>
