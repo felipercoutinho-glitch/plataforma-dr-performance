@@ -1,4 +1,3 @@
-import { Users } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { DemoBanner } from "@/components/demo-banner";
@@ -19,7 +18,7 @@ function Tagline() {
     <p className="text-center text-[17px] sm:text-[26px] leading-snug text-foreground">
       A comunidade de fisioterapeutas
       <br />
-      empresariais que <strong className="font-semibold text-gold-light">escala resultados.</strong>
+      empresários que <strong className="font-semibold text-gold-light">escala resultados.</strong>
     </p>
   );
 }
@@ -27,9 +26,9 @@ function Tagline() {
 function FormHeader() {
   return (
     <div className="text-center">
-      <h1 className="font-display text-3xl sm:text-[40px] font-semibold">Acesse sua conta</h1>
-      <p className="mt-4 whitespace-nowrap text-[11px] tracking-[0.22em] text-foreground/85 sm:text-base sm:tracking-[0.28em]">ÁREA EXCLUSIVA DO MENTORADO</p>
-      <div className="mx-auto mt-6 h-[3px] w-24 rounded bg-gold" />
+      <h1 className="font-display text-[28px] sm:text-[38px] font-semibold">Acesse sua conta</h1>
+      <p className="mt-3 whitespace-nowrap text-[11px] tracking-[0.22em] text-foreground/85 sm:text-base sm:tracking-[0.28em]">ÁREA EXCLUSIVA DO MENTORADO</p>
+      <div className="mx-auto mt-5 h-[3px] w-16 rounded bg-gold" />
     </div>
   );
 }
@@ -40,28 +39,29 @@ export default function LoginPage({ searchParams }: PageProps<"/entrar">) {
       <DemoBanner />
       <main className="relative flex-1 overflow-hidden bg-waves">
         <GoldWaves />
-        <div className="relative mx-auto flex min-h-[calc(100svh-0px)] max-w-6xl flex-col items-center justify-center px-6 py-12 md:grid md:grid-cols-2 md:gap-0 md:py-0">
+        <div className="relative mx-auto flex min-h-svh max-w-6xl flex-col items-center justify-center px-6 pb-[calc(32px+var(--safe-bottom))] pt-[calc(32px+var(--safe-top))] lg:grid lg:grid-cols-2 lg:gap-0">
           {/* Lado da marca */}
-          <div className="flex flex-col items-center gap-8 md:pr-12">
-            <Wordmark layout="stack" size="lg" />
-            <Tagline />
+          <div className="flex flex-col items-center gap-8 lg:pr-12">
+            <div className="lg:hidden"><Wordmark layout="stack" size="side" /></div>
+            <div className="hidden lg:block"><Wordmark layout="stack" size="lg" /></div>
+            <div className="hidden lg:block"><Tagline /></div>
           </div>
 
           {/* Formulário: card no celular, coluna com divisória no computador */}
-          <div className="relative mt-10 w-full max-w-lg md:mt-0 md:max-w-none md:pl-12">
-            <div className="absolute left-0 top-[-10%] hidden h-[120%] w-px bg-gradient-to-b from-transparent via-gold/70 to-transparent md:block" aria-hidden />
-            <div className="rounded-[22px] border border-gold/60 bg-black/55 p-6 shadow-[0_-6px_30px_rgba(217,167,74,0.18)] backdrop-blur-sm sm:p-8 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none">
+          <div className="relative mt-9 w-full max-w-md lg:mt-0 lg:max-w-none lg:pl-12">
+            <div className="absolute left-0 top-[-10%] hidden h-[120%] w-px bg-gradient-to-b from-transparent via-gold/70 to-transparent lg:block" aria-hidden />
+            <div className="rise">
               <FormHeader />
               <div className="mt-8">
                 <Suspense fallback={<div className="h-64" />}>
                   <LoginFormWithNext searchParams={searchParams} />
                 </Suspense>
               </div>
-              <div className="mt-8 flex items-center justify-center gap-4 md:hidden">
-                <Users className="h-9 w-9 text-gold" strokeWidth={1.5} />
-                <span className="h-10 w-px bg-gold/70" />
-                <span className="text-sm leading-tight text-foreground/90">Parte da<br />Comunidade<br />Dr. Performance Mentoring</span>
-              </div>
+              <p className="mt-9 text-center text-[15px] leading-relaxed text-foreground/70 lg:hidden">
+                A comunidade de fisioterapeutas
+                <br />
+                empresários que <strong className="font-semibold text-gold-light">escala resultados.</strong>
+              </p>
             </div>
           </div>
         </div>

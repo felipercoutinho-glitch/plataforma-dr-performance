@@ -1,14 +1,9 @@
 export function PageHeading({ title, subtitle, children }: { title: string; subtitle?: string; children?: React.ReactNode }) {
   return (
-    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
-        <h1 className="font-display text-[34px] font-bold leading-none sm:text-5xl">{title}</h1>
-        {subtitle && (
-          <>
-            <span className="hidden h-12 w-px bg-gold/80 sm:block" aria-hidden />
-            <p className="max-w-md text-[15px] text-foreground/85 sm:text-lg">{subtitle}</p>
-          </>
-        )}
+    <div className="rise mb-7 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div className="min-w-0">
+        <h1 className="font-display text-[32px] font-semibold leading-none tracking-[-0.01em] sm:text-[42px]">{title}</h1>
+        {subtitle && <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-foreground/65 sm:text-[17px]">{subtitle}</p>}
       </div>
       {children}
     </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { btnDanger, btnPrimary, Card, Field, inputCls, Notice } from "@/components/admin-ui";
+import { AdminTitle, btnDanger, btnPrimary, Card, Field, inputCls, Notice } from "@/components/admin-ui";
 import { listAdminAnnouncements } from "@/lib/admin-data";
 import { formatDate } from "@/lib/format";
 import { createAnnouncement, deleteAnnouncement } from "../actions";
@@ -10,7 +10,7 @@ export default async function AdminAnnouncements({ searchParams }: PageProps<"/a
   const items = await listAdminAnnouncements();
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Avisos</h1>
+      <AdminTitle title="Avisos" subtitle="Comunicados que aparecem no sino e na Comunidade." />
       <Notice searchParams={searchParams} />
       <Card title="Novo aviso">
         <form action={createAnnouncement} className="space-y-4">
@@ -25,7 +25,7 @@ export default async function AdminAnnouncements({ searchParams }: PageProps<"/a
       </Card>
       <Card title="Publicados">
         {items.length === 0 && <p className="text-sm text-muted">Nenhum aviso.</p>}
-        <ul className="divide-y divide-border -my-3">
+        <ul className="divide-y divide-white/8 -my-3">
           {items.map((a) => (
             <li key={a.id} className="py-4 flex items-start justify-between gap-4">
               <div>

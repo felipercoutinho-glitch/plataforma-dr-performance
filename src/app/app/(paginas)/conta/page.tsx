@@ -11,8 +11,8 @@ export default async function AccountPage() {
     <div className="max-w-xl">
       <PageHeading title="Minha conta" />
       <div className="card-gold space-y-1 p-5">
-        <p className="font-display text-xl font-semibold">{user?.name}</p>
-        <p className="text-foreground/80">{user?.email}</p>
+        <p className="truncate font-display text-xl font-semibold">{user?.name}</p>
+        <p className="truncate text-foreground/65">{user?.email}</p>
       </div>
       <div className="card-dark mt-4 p-5">
         <h2 className="mb-3 font-display text-lg font-semibold">Trocar senha</h2>

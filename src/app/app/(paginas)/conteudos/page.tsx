@@ -10,7 +10,7 @@ export default async function ContentsPage() {
   return (
     <div>
       <PageHeading title="Aulas de Conhecimento" subtitle="Trilhas por tema para aplicar na sua clínica." />
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-5">
         {courses.map((c) => (
           <CourseCard key={c.id} course={c} />
         ))}

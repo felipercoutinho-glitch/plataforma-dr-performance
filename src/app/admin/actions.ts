@@ -72,15 +72,15 @@ async function nextPosition(table: "courses" | "modules" | "lessons", column?: s
 // ---------- Cursos ----------
 
 export async function createCourse(formData: FormData) {
-  const supabase = await db("/admin");
+  const supabase = await db("/admin/cursos");
   const title = text(formData, "title");
-  if (!title) back("/admin", "erro", "Informe o nome do curso.");
+  if (!title) back("/admin/cursos", "erro", "Informe o nome do curso.");
   const { data, error } = await supabase
     .from("courses")
     .insert({ title, slug: slugify(title), position: await nextPosition("courses") })
     .select("id")
     .single();
-  if (error || !data) back("/admin", "erro", "Já existe um curso com esse nome.");
+  if (error || !data) back("/admin/cursos", "erro", "Já existe um curso com esse nome.");
   revalidatePath("/admin", "layout");
   redirect(`/admin/cursos/${data.id}?aviso=ok`);
 }
@@ -111,7 +111,7 @@ export async function updateCourse(courseId: string, formData: FormData) {
 export async function deleteCourse(courseId: string) {
   const supabase = await db(`/admin/cursos/${courseId}`);
   await supabase.from("courses").delete().eq("id", courseId);
-  done("/admin");
+  done("/admin/cursos");
 }
 
 // ---------- Módulos ----------
@@ -454,12 +454,12 @@ export async function deleteMaterialFile(fileId: string) {
 /** Monta cursos, aulas "em breve" e pastas de materiais conforme as telas aprovadas. */
 export async function seedLayoutAction() {
   await requireAdmin();
-  if (isDemoMode) back("/admin", "demo");
+  if (isDemoMode) back("/admin/cursos", "demo");
   const { seedLayout } = await import("@/lib/setup/seed");
   try {
     await seedLayout();
   } catch (e) {
-    back("/admin", "erro", e instanceof Error ? e.message : String(e));
+    back("/admin/cursos", "erro", e instanceof Error ? e.message : String(e));
   }
-  done("/admin");
+  done("/admin/cursos");
 }

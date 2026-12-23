@@ -1,33 +1,31 @@
-import { Bell, ChevronDown, CircleUserRound } from "lucide-react";
+import { Bell, ChevronDown, CircleUserRound, LayoutDashboard, LogOut, UserRound } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { signOut } from "@/app/app/actions";
+import { Popover } from "@/components/shell/popover";
 import { getCurrentUser, listAnnouncements } from "@/lib/data";
 
 export async function HeaderIcons() {
   const [user, announcements] = await Promise.all([getCurrentUser(), listAnnouncements(1)]);
   if (!user) redirect("/entrar");
   return (
-    <div className="flex items-center gap-4 sm:gap-6">
-      <Link href="/app/comunidade" aria-label="Avisos" className="relative text-gold">
-        <Bell className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={1.5} />
-        {announcements.length > 0 && <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full bg-gold-light ring-2 ring-background" />}
+    <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+      <Link href="/app/comunidade" aria-label="Avisos" className="icon-btn relative">
+        <Bell className="h-[22px] w-[22px]" strokeWidth={1.6} />
+        {announcements.length > 0 && <span className="pulse-dot absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-gold-light" />}
       </Link>
-      <details className="relative">
-        <summary className="list-none cursor-pointer text-gold [&::-webkit-details-marker]:hidden" aria-label="Minha conta">
-          <CircleUserRound className="h-8 w-8 sm:h-10 sm:w-10" strokeWidth={1.3} />
-        </summary>
-        <div className="absolute right-0 z-40 mt-3 w-60 rounded-xl border border-gold/40 bg-[#0e0d0b] p-2 shadow-2xl">
-          <p className="px-3 pt-2 text-sm font-medium truncate">{user.name}</p>
-          <p className="px-3 pb-2 text-xs text-muted truncate">{user.email}</p>
-          <div className="my-1 h-px bg-white/10" />
-          <Link href="/app/conta" className="block rounded-lg px-3 py-2 text-sm hover:bg-white/5">Minha conta</Link>
-          {user.role === "admin" && <Link href="/admin" className="block rounded-lg px-3 py-2 text-sm text-gold hover:bg-white/5">Painel do administrador</Link>}
-          <form action={signOut}>
-            <button className="w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-white/5">Sair</button>
-          </form>
-        </div>
-      </details>
+      <Popover label="Minha conta" icon={<CircleUserRound className="h-6 w-6" strokeWidth={1.5} />}>
+        <p className="truncate px-3 pt-2 text-[15px] font-medium">{user.name}</p>
+        <p className="truncate px-3 pb-2 text-[13px] text-muted">{user.email}</p>
+        <div className="my-1 h-px bg-white/10" />
+        <Link href="/app/conta" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] hover:bg-white/6"><UserRound className="h-[18px] w-[18px] text-muted" strokeWidth={1.6} /> Minha conta</Link>
+        {user.role === "admin" && (
+          <Link href="/admin" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] hover:bg-white/6 text-gold-light"><LayoutDashboard className="h-[18px] w-[18px]" strokeWidth={1.6} /> Painel do administrador</Link>
+        )}
+        <form action={signOut}>
+          <button className="w-full flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] hover:bg-white/6"><LogOut className="h-[18px] w-[18px] text-muted" strokeWidth={1.6} /> Sair</button>
+        </form>
+      </Popover>
     </div>
   );
 }
@@ -37,12 +35,12 @@ export async function AccountFooter() {
   if (!user) return null;
   return (
     <details className="group">
-      <summary className="flex list-none cursor-pointer items-center gap-3 px-4 py-2 text-[17px] [&::-webkit-details-marker]:hidden">
-        <CircleUserRound className="h-9 w-9 text-gold" strokeWidth={1.3} />
+      <summary className="flex list-none cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-[15px] hover:bg-white/5 [&::-webkit-details-marker]:hidden">
+        <CircleUserRound className="h-8 w-8 text-gold" strokeWidth={1.4} />
         <span className="flex-1">Minha Conta</span>
         <ChevronDown className="h-5 w-5 transition group-open:rotate-180" />
       </summary>
-      <div className="mt-1 space-y-1 pl-16 text-sm">
+      <div className="mt-1 space-y-1 pl-14 text-sm">
         <Link href="/app/conta" className="block py-1.5 text-foreground/85 hover:text-foreground">Dados e senha</Link>
         {user.role === "admin" && <Link href="/admin" className="block py-1.5 text-gold">Painel do administrador</Link>}
         <form action={signOut}>
@@ -56,7 +54,7 @@ export async function AccountFooter() {
 export async function DrawerFooter() {
   return (
     <form action={signOut}>
-      <button className="block px-5 py-2 text-foreground/90">Sair</button>
+      <button className="flex min-h-11 w-full items-center px-4 text-foreground/85">Sair</button>
     </form>
   );
 }

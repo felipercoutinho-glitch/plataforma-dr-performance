@@ -14,12 +14,12 @@ export default async function CommunityPage() {
       {announcements.length === 0 && <p className="text-muted">Nenhum comunicado ainda.</p>}
       <ul className="space-y-3">
         {announcements.map((a) => (
-          <li key={a.id} className="card-gold flex gap-4 p-5">
-            <Megaphone className="h-7 w-7 shrink-0 text-gold" strokeWidth={1.4} />
+          <li key={a.id} className="card-dark flex gap-4 p-5">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold/12 text-gold-light"><Megaphone className="h-[22px] w-[22px]" strokeWidth={1.6} /></span>
             <div>
               <p className="text-sm text-muted">{formatDate(a.createdAt)}{a.authorName ? ` · ${a.authorName}` : ""}</p>
               <h2 className="mt-1 font-display text-xl font-semibold">{a.title}</h2>
-              <p className="mt-2 whitespace-pre-line text-foreground/90">{a.body}</p>
+              <p className="mt-2 whitespace-pre-line leading-relaxed text-foreground/75">{a.body}</p>
             </div>
           </li>
         ))}
